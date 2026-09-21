@@ -1,0 +1,30 @@
+#!/bin/zsh
+
+SESSION="frappe"
+BENCH="$HOME/Development/open-source/frappe-bench"
+FRAPPE="$BENCH/apps/frappe"
+CLIPROXY="$HOME/Downloads/CLIProxyAPI_7.2.152_darwin_aarch64"
+
+if tmux has-session -t "$SESSION" 2>/dev/null; then
+    exec tmux attach -t "$SESSION"
+fi
+
+tmux new-session -d -s "$SESSION" -n dev -c "$FRAPPE"
+
+tmux split-window -h -t "$SESSION:dev.0" -c "$FRAPPE"
+tmux split-window -v -t "$SESSION:dev.0" -c "$FRAPPE"
+tmux split-window -v -t "$SESSION:dev.1" -c "$BENCH"
+
+tmux select-layout -t "$SESSION:dev" tiled
+
+tmux send-keys -t "$SESSION:dev.2" 'bench start' C-m
+
+tmux new-window -t "$SESSION:" -n general -c "$HOME"
+
+tmux new-window -t "$SESSION:" -n cli-proxy -c "$CLIPROXY"
+tmux send-keys -t "$SESSION:cli-proxy" './cli-proxy-api' C-m
+
+tmux select-window -t "$SESSION:dev"
+tmux select-pane -t "$SESSION:dev.0"
+
+exec tmux attach -t "$SESSION"
