@@ -35,3 +35,6 @@ plugins=(git)
 source $ZSH/oh-my-zsh.sh
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+alias cliproxy='cd $HOME/Downloads/CLIProxyAPI_7.2.152_darwin_aarch64 && ./cli-proxy-api'
+alias tfrappe='frappe-workspace'
+alias cfg='git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
