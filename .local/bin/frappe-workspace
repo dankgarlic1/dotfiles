@@ -1,39 +1,62 @@
 #!/bin/zsh
 
 SESSION="frappe"
-BENCH="$HOME/Development/open-source/frappe-bench"
+OPEN_SOURCE="$HOME/Development/open-source"
+
+BENCH="$OPEN_SOURCE/frappe-bench"
 FRAPPE="$BENCH/apps/frappe"
 
-# Reattach if the workspace already exists
+PILOT="$OPEN_SOURCE/pilot"
+
+V16_BENCH="$OPEN_SOURCE/v16-bench"
+V16_CODE="$V16_BENCH/apps/frappe"
+
+# Check directories
+for dir in "$BENCH" "$FRAPPE" "$PILOT" "$V16_BENCH" "$V16_CODE" "$OPEN_SOURCE"; do
+    if [[ ! -d "$dir" ]]; then
+        echo "Directory not found: $dir"
+        exit 1
+    fi
+done
+
+# Attach if session already exists
 if tmux has-session -t "$SESSION" 2>/dev/null; then
     exec tmux attach-session -t "$SESSION"
 fi
 
-# Window 0: Development
+# Helper: create a four-pane window.
+# Pane 0 is created with the window.
+# Pane 1: right of pane 0
+# Pane 2: below pane 0
+# Pane 3: below pane 1
+make_four_pane_window() {
+    local window="$1"
+    local pane1_dir="$2"
+    local pane2_dir="$3"
+    local pane3_dir="$4"
+
+    tmux split-window -h -t "$SESSION:$window.0" -c "$pane1_dir"
+    tmux split-window -v -t "$SESSION:$window.0" -c "$pane2_dir"
+    tmux split-window -v -t "$SESSION:$window.1" -c "$pane3_dir"
+    tmux select-layout -t "$SESSION:$window" tiled
+}
+
+# Window 0: dev
 tmux new-session -d -s "$SESSION" -n dev -c "$FRAPPE"
+make_four_pane_window dev "$FRAPPE" "$BENCH" "$BENCH"
 
-tmux split-window -h -t "$SESSION:dev.0" -c "$FRAPPE"
-tmux split-window -v -t "$SESSION:dev.0" -c "$FRAPPE"
-tmux split-window -v -t "$SESSION:dev.1" -c "$BENCH"
+# Window 1: general
+tmux new-window -d -t "$SESSION:" -n general -c "$OPEN_SOURCE"
 
-tmux select-layout -t "$SESSION:dev" tiled
+# Window 2: pilot
+tmux new-window -d -t "$SESSION:" -n pilot -c "$PILOT"
+make_four_pane_window pilot "$OPEN_SOURCE" "$PILOT" "$OPEN_SOURCE"
 
-# Start Frappe bench in bottom-left pane
-tmux send-keys -t "$SESSION:dev.2" 'bench start' C-m
+# Window 3: v16
+tmux new-window -d -t "$SESSION:" -n v16 -c "$V16_CODE"
+make_four_pane_window v16 "$V16_CODE" "$V16_BENCH" "$V16_BENCH"
 
-# Window 1: General terminal
-tmux new-window -t "$SESSION:" -n general -c "$HOME"
-
-# Window 2: Pilot — four independent terminals
-tmux new-window -t "$SESSION:" -n pilot -c "$HOME"
-
-tmux split-window -h -t "$SESSION:pilot.0" -c "$HOME"
-tmux split-window -v -t "$SESSION:pilot.0" -c "$HOME"
-tmux split-window -v -t "$SESSION:pilot.1" -c "$HOME"
-
-tmux select-layout -t "$SESSION:pilot" tiled
-
-# Return to dev
+# Start at dev
 tmux select-window -t "$SESSION:dev"
 tmux select-pane -t "$SESSION:dev.0"
 
