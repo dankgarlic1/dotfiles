@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" role="img" aria-labelledby="t d">
+  <title id="t">How the dotfiles repo works</title>
+  <desc id="d">The files in the home folder are tracked by a bare git repo in the dotfiles folder. The repo pushes to GitHub.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#bd93f9"/>
+    </marker>
+  </defs>
+  <rect width="820" height="270" rx="14" fill="#282a36"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#f8f8f2">
+
+    <!-- box 1: work tree -->
+    <rect x="24" y="36" width="210" height="170" rx="10" fill="#21222c" stroke="#50fa7b" stroke-width="2"/>
+    <text x="40" y="64" fill="#50fa7b" font-weight="bold">~  (work tree)</text>
+    <text x="40" y="94">.zshrc</text>
+    <text x="40" y="116">.tmux.conf</text>
+    <text x="40" y="138">.gitconfig</text>
+    <text x="40" y="160">.config/nvim/</text>
+    <text x="40" y="182">.local/bin/</text>
+
+    <!-- arrow 1 -->
+    <line x1="240" y1="121" x2="330" y2="121" stroke="#bd93f9" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="285" y="104" text-anchor="middle" fill="#bd93f9">dot add</text>
+    <text x="285" y="146" text-anchor="middle" fill="#bd93f9">dot commit</text>
+
+    <!-- box 2: bare repo -->
+    <rect x="338" y="36" width="178" height="170" rx="10" fill="#21222c" stroke="#ff79c6" stroke-width="2"/>
+    <text x="354" y="64" fill="#ff79c6" font-weight="bold">~/dotfiles</text>
+    <text x="354" y="94">bare git repo</text>
+    <text x="354" y="116" fill="#6272a4">history only,</text>
+    <text x="354" y="138" fill="#6272a4">no checked-out</text>
+    <text x="354" y="160" fill="#6272a4">files inside</text>
+
+    <!-- arrow 2 -->
+    <line x1="522" y1="121" x2="598" y2="121" stroke="#bd93f9" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="560" y="104" text-anchor="middle" fill="#bd93f9">dot push</text>
+
+    <!-- box 3: GitHub -->
+    <rect x="604" y="36" width="192" height="170" rx="10" fill="#21222c" stroke="#8be9fd" stroke-width="2"/>
+    <text x="620" y="64" fill="#8be9fd" font-weight="bold">GitHub</text>
+    <text x="620" y="94">dankgarlic1/</text>
+    <text x="620" y="116">dotfiles</text>
+    <text x="620" y="150" fill="#6272a4">public copy</text>
+
+    <!-- footer -->
+    <text x="410" y="244" text-anchor="middle" fill="#6272a4">alias dot='git --git-dir=$HOME/dotfiles/ --work-tree=$HOME'</text>
+  </g>
+</svg>
