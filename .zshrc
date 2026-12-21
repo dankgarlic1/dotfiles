@@ -59,7 +59,10 @@ alias tree="eza -T"
 
 # search with rg and open the hits in nvim
 vrg() {
-  nvim -q <(rg --vimgrep "$@")
+  local out
+  out=$(mktemp) || return
+  rg --vimgrep "$@" > "$out" && nvim -q "$out" +copen
+  rm -f "$out"
 }
 
 # unpack an archive of any type
