@@ -38,3 +38,48 @@ source $ZSH/oh-my-zsh.sh
 alias cliproxy='cd $HOME/Downloads/CLIProxyAPI_7.2.152_darwin_aarch64 && ./cli-proxy-api'
 alias tfrappe='frappe-workspace'
 alias dot='git --git-dir=$HOME/dotfiles/ --work-tree=$HOME'
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+
+# tab completion for the dot alias works like git
+compdef dot='git'
+
+# default editor
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+# tool settings
+export BAT_THEME="Dracula"
+export FZF_DEFAULT_COMMAND='rg --files --follow'
+
+# aliases
+alias vim=nvim
+alias v=nvim
+alias ls=eza
+alias tree="eza -T"
+
+# search with rg and open the hits in nvim
+vrg() {
+  nvim -q <(rg --vimgrep "$@")
+}
+
+# unpack an archive of any type
+extract() {
+  if [ -f "$1" ]; then
+    case "$1" in
+      *.tar.bz2|*.tbz2) tar xvjf "$1" ;;
+      *.tar.gz|*.tgz)   tar xvzf "$1" ;;
+      *.tar.xz|*.tar)   tar xvf "$1" ;;
+      *.bz2)            bunzip2 "$1" ;;
+      *.gz)             gunzip "$1" ;;
+      *.zip)            unzip "$1" ;;
+      *.zst)            unzstd "$1" ;;
+      *.7z)             7z x "$1" ;;
+      *) echo "'$1' cannot be extracted" ;;
+    esac
+  else
+    echo "'$1' is not a valid file"
+  fi
+}
+
+# private settings, not in the repo
+[ -f ~/.aliases ] && source ~/.aliases
