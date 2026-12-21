@@ -1,0 +1,25 @@
+[user]
+	signingkey = 8E559ED178205F8D
+	email = raizadaharshit2004@gmail.com
+	name = Harshit Raizada
+[commit]
+	gpgsign = true
+	verbose = true
+[tag]
+	gpgSign = true
+[core]
+	editor = nvim
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	line-numbers = true
+	syntax-theme = Dracula
+[diff]
+	colorMoved = default
+[pull]
+	ff = only
+[blame]
+	date = relative
+[alias]
+	pick = cherry-pick -x
